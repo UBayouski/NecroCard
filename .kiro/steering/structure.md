@@ -28,7 +28,7 @@ necrocard/
 ├── fixtures/               # Sample stack JSON files (3–4 stacks)
 ├── public/                 # Static assets served by Vite
 ├── index.html
-├── render.yaml             # Render blueprint: one free web service (app + API)
+├── render.yaml             # Render blueprint: one web service (app + API)
 ├── vite.config.ts
 ├── tsconfig.json
 ├── tsconfig.server.json    # Server build to dist-server/

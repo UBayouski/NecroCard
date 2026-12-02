@@ -6,7 +6,7 @@
 - **Bundler**: Vite. Single `npm run dev`, `npm test`, `npm run build`, `npm run e2e`.
 - **Runtime**: Node 22+.
 - **UI framework**: none. DOM rendering for cards and objects. CSS for the 1-bit look.
-- **Backend**: one small Node 22 `node:http` server in `server/` (Render free web service) for Summon, and later share
+- **Backend**: one small Node 22 `node:http` server in `server/` (Render web service, Starter instance during judging) for Summon, and later share
   blobs. The same process serves the built app from `dist/` on every non-`/api` path (`server/static.ts`).
 - **Hosting**: one Render web service for both the app and the API, defined in `render.yaml`. One origin, so no CORS
   allow-list or `VITE_API_URL` in production.

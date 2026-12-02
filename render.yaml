@@ -1,9 +1,10 @@
-# Render Blueprint: one free Node web service serves the built app (dist/) and the Summon API.
+# Render Blueprint: one Node web service (Starter instance during judging, Dec 2026 to Jan 29 2027)
+# serves the built app (dist/) and the Summon API.
 services:
   - type: web
     name: necrocard
     runtime: node
-    plan: free
+    plan: starter
     buildCommand: npm ci && npm run build && npm run server:build
     startCommand: npm run server:start
     healthCheckPath: /api/health

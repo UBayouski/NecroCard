@@ -1171,3 +1171,13 @@ linked in the head and blocks first paint; no CSS change was made. Checks: typec
 1098 tests passed (one new), build and server:build clean, e2e 31 passed.
 What changed because of it: pasted links now get a title, sentence and card image. Nothing inside the app changed, so no
 gallery shot needs retaking.
+
+## 2026-12-02 - Live service moved to the Starter instance
+Surface: Kiro CLI
+Features: vibe
+What I asked for: switch the Render web service from the free plan to the Starter instance for the judging period, and
+update `render.yaml` and the README to match, leaving the specs alone.
+What Kiro did: changed `plan: free` to `plan: starter` and the header comment in `render.yaml`, reworded the "Hosting"
+section of the README so it says the live demo does not sleep and keeps the free-plan sleep note, and updated three
+steering lines (product.md, structure.md, tech.md) to match.
+What changed because of it: the live service moved to the Starter instance, so judges never hit a cold start.

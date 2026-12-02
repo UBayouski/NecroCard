@@ -101,7 +101,7 @@ local storage and is sent only to Google.
 
 ## Hosting
 
-`render.yaml` is a Render Blueprint with a single free Node web service, `necrocard`. Its build runs
+`render.yaml` is a Render Blueprint with a single Node web service, `necrocard`. Its build runs
 `npm ci && npm run build && npm run server:build`, and `npm run server:start` then runs one `node:http` process
 that serves the built app from `dist/` on every path except `/api/*`, which the Summon handler answers (health
 check `/api/health`). Hashed files under `/assets/` are sent as immutable; everything else is revalidated.
@@ -109,8 +109,9 @@ check `/api/health`). Hashed files under `/assets/` are sent as immutable; every
 In the Render dashboard, create a Blueprint from this repository, then set `GEMINI_API_KEY` on the service (it is
 marked `sync: false`, so the key is never stored in the repo). The app and the API share one origin, so nothing in
 the blueprint depends on the hostname: the server accepts any `Origin` that matches its own `Host` header, and the
-app calls `/api` relative to the page. The free web service sleeps after 15 minutes without traffic, so the first
-page load after a pause takes up to about a minute.
+app calls `/api` relative to the page. The live demo runs on a Starter instance during judging, so it does not
+sleep. On Render's free plan the service sleeps after 15 minutes without traffic, and the first page load after
+a pause takes up to about a minute.
 
 To run the production layout locally: `npm run build`, then `npm run server:dev` and open
 `http://localhost:8787`.
